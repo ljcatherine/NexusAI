@@ -1,16 +1,17 @@
 <div align="center">
 
-<img src="assets/nexus-icon.svg" width="112" alt="Nexus Orbit N icon">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.svg">
+  <img src="assets/readme/hero-light.svg" alt="NexusAI: Local language models on a PS5 · authenticated model-control API">
+</picture>
 
 # NexusAI
 
+[![Release](https://img.shields.io/badge/release-1.0.0-0B1430?style=flat-square&labelColor=070C18)](CHANGELOG.md) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-0B1430?style=flat-square&labelColor=070C18)](LICENSE) [![API](https://img.shields.io/badge/control%20API-opt--in%20%C2%B7%20%3A8082-0B1430?style=flat-square&labelColor=070C18)](#control-api) [![Nexus](https://img.shields.io/badge/part%20of-Nexus-0B1430?style=flat-square&labelColor=070C18)](https://github.com/ljcatherine/Nexus)
+
 **Local language models on a PS5, with an authenticated model-control API.**<br>
 NexusAI is the inference backend of the [Nexus](https://github.com/ljcatherine/Nexus) ecosystem: a native PS5 app with a dashboard, an OpenAI-compatible API and an opt-in control API for switching models remotely.
-
-[![Release](https://img.shields.io/badge/release-1.0.0-0B1430?style=flat-square&labelColor=070C18)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-0B1430?style=flat-square&labelColor=070C18)](LICENSE)
-[![API](https://img.shields.io/badge/control%20API-opt--in%20%C2%B7%20%3A8082-0B1430?style=flat-square&labelColor=070C18)](#control-api)
-[![Nexus](https://img.shields.io/badge/part%20of-Nexus-0B1430?style=flat-square&labelColor=070C18)](https://github.com/ljcatherine/Nexus)
 
 [Build](#build) ·
 [Control API](#control-api) ·
@@ -22,6 +23,19 @@ NexusAI is the inference backend of the [Nexus](https://github.com/ljcatherine/N
 </div>
 
 ---
+
+## Highlights
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/highlights-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/highlights-light.svg">
+  <img src="assets/readme/highlights-light.svg" alt="NexusAI at a glance: :8081 OpenAI-compatible; :8082 control API; 0 vendored files; Bearer token auth.">
+</picture>
+
+- **:8081** serves OpenAI-compatible inference (`/v1/models`, `/v1/chat/completions`).
+- **:8082** is the control API: status, installed models, load and unload. Off by default.
+- **Nothing vendored:** `prepare-build.sh` fetches a pinned upstream revision and applies the patches.
+- **Bearer-token protected:** the control API starts only once you provision a token hash.
 
 ## What it is
 
